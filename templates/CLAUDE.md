@@ -73,6 +73,21 @@ Ask only when the place is genuinely unclear, a step cannot be undone, or money 
 - Every task belongs to a project.
 - Reminders live in the notes app only.
 
+## Desks and handoffs (optional)
+
+Design: `_System/Plans/<date>_Life-OS_Design.md`. Desk setup text: `_System/Desks/Desk-Instructions.md`.
+
+- Desks (one Claude project each): <Chief of Staff, Finance, ...>. Inbox, Photos and Archive have none.
+- Handoffs database: <link or ID> (Note, From, To, Status Open/Done, Date, Link, Result). Every desk reads its Open handoffs first and closes them with a one-line Result.
+- "Send this to <Desk>" in any chat: write the handoff and say so in one line. The scheduled task "<Desk>: process handoffs" runs at <times>, or the person taps "Run now".
+- Dashboard: <link>. Its Areas and Money lines are rewritten by the Friday review.
+- Weekly area briefs: <day and time>, one note per area (<areas>).
+- Scheduled runs log to `_System/Logs/Claude/YYYY-MM-DD_Claude-Log.md`.
+
+## Work boundary
+
+<Decision and date. For example: employer work lives in a Work OS in work tools. Do not create work tasks or projects here. Bridge folder: <path>, read and write only that folder. See `work-bridge.md`.>
+
 ## Writing style
 
 <For example: American English. No em dashes. No semicolons.>

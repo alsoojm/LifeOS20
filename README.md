@@ -6,7 +6,9 @@ A Claude skill and a small toolkit for turning a messy cloud drive and a notes a
 - **Safe moves**: nothing is overwritten, every move is logged, and any batch can be undone.
 - **Intake**: hand Claude a photo, a flyer or a PDF and it files it, creates tasks, and adds renewal dates to a Watch List.
 - **Notes app (optional)**: Notion or similar for tasks, projects, people and a Watch List of every expiry and checkup.
-- **Rhythm (optional)**: daily briefs, a weekly review, and one Claude project per life area.
+- **Desks (optional)**: one Claude project per life area, with paste-ready instructions and a setup-check prompt for each, and a Handoffs list so desks pass work to each other.
+- **Rhythm (optional)**: scheduled morning, midday and evening briefs, weekly area briefs, a Friday life review, and desk runs that clear handoffs on their own.
+- **Work OS bridge (optional)**: keep employer work in Microsoft 365 Copilot with a ready kit, and pass one headline note each way per week.
 
 It builds on what you already use. No new app, no server, nothing to type every day.
 
@@ -15,6 +17,12 @@ It builds on what you already use. No new app, no server, nothing to type every 
 ```
 skills/life-os-setup/SKILL.md   the skill Claude follows, phase by phase
 templates/                      root CLAUDE.md, RULEBOOK.md, MEMORY.md, area files, Watch List spec
+templates/desks/                desk instructions: shared block, scope per desk, test prompt
+templates/handoffs.md           Handoffs database spec
+templates/scheduled-tasks.md    briefs, reviews and desk runs, with a prompt pattern
+templates/work-bridge.md        weekly Work to Life and Life to Work notes
+docs/life-os-design.md          how desks, handoffs, briefs and the dashboard fit together
+work-os-kit/                    Copilot skills for a separate Work OS (setup, daily, bridge)
 scripts/                        drivekit (names, mover, skeleton) and command line tools
 tests/                          pytest suite for the scripts
 ```
@@ -24,6 +32,7 @@ tests/                          pytest suite for the scripts
 1. Add the skill: upload the `skills/life-os-setup` folder in Claude's skills settings, or copy it to `~/.claude/skills/` for Claude Code.
 2. Give Claude access to your drive folder (Claude desktop app, Claude Code, or a Drive connector).
 3. Say: "Set up my Life OS." Claude interviews you briefly, then works phase by phase and asks before anything it cannot undo.
+4. For desks, create one Claude project per area, paste its text from `templates/desks/Desk-Instructions.md`, and run its test prompt.
 
 ## Use the scripts yourself
 
