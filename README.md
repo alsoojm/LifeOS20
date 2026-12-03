@@ -1,4 +1,4 @@
-# Life OS Setup
+# LifeOS20
 
 A Claude skill and a small toolkit for turning a messy cloud drive and a notes app into a personal operating system that Claude can run with you.
 
