@@ -7,7 +7,7 @@ description: Set up a personal Life OS: organize a cloud drive into numbered lif
 
 This skill sets up a personal operating system on the tools the person already has. A cloud drive (Google Drive, OneDrive, Dropbox or a local folder) holds the files. An optional notes app (Notion, ideally a PARA template such as Ultimate Brain) holds tasks, projects, notes, people and dates. Claude acts as the librarian that keeps both consistent.
 
-The repository this skill ships in has ready files: `templates/` (root `CLAUDE.md`, `RULEBOOK.md`, `MEMORY.md`, area files, Watch List spec) and `scripts/` (naming check, safe mover with undo, inventory, review sheet apply, folder skeleton, text extraction, with tests). Copy them into the person's drive under `_System/Scripts` and fill in the templates. If the repo is not available, write equivalents from the rules below.
+The repository this skill ships in has ready files: `templates/` (root `CLAUDE.md`, `RULEBOOK.md`, `MEMORY.md`, area files, Watch List, Handoffs, desk instructions, scheduled tasks, Work OS bridge), `docs/life-os-design.md` (how desks, handoffs, briefs and the dashboard fit together), `work-os-kit/` (Copilot skills for an optional Work OS) and `scripts/` (naming check, safe mover with undo, inventory, review sheet apply, folder skeleton, text extraction, with tests). Copy them into the person's drive under `_System/Scripts` and fill in the templates. If the repo is not available, write equivalents from the rules below.
 
 Work in phases, in order. Stop after any phase if the person only wants part of it. Never skip the safety rules.
 
@@ -71,14 +71,25 @@ When a document needs a deliverable (pages combined into one PDF to submit, a ce
 
 ## Phase 5: Rhythm and desks (optional)
 
-- Scheduled tasks with the session's scheduling tools: a morning brief, a Watch List check, an evening plan, and a Friday review with at most three actions per area. Each run logs to `_System/Logs/Claude/YYYY-MM-DD_Claude-Log.md`. Keep notifications rare.
-- Desks: one Claude project per busy area, each told to read the root `CLAUDE.md`, its area files and open handoffs first. The person creates the projects in the app.
-- Handoffs: a small database (Note, From, To, Status Open or Done, Date, Link, Result). Each desk closes its handoffs with a one-line result.
+Design: `docs/life-os-design.md`. Copy it to `_System/Plans/YYYY-MM-DD_Life-OS_Design.md` and fill it in with the person's choices.
+
+- Scheduled tasks from `templates/scheduled-tasks.md`: a morning brief, a midday watch, an evening plan, weekly area briefs, a Friday life review, and money checks if they want them. Each run logs to `_System/Logs/Claude/YYYY-MM-DD_Claude-Log.md`. Keep notifications rare.
+- Handoffs: create the database from `templates/handoffs.md`. Each desk closes its handoffs with a one-line result.
+- Desks: one Claude project per busy area plus a Chief of Staff. Copy `templates/desks/Desk-Instructions.md` to `_System/Desks/`, fill it in, and give the person each desk's text with its test prompt. The person creates the projects in the app and runs each test prompt.
+- On-demand desk run: one scheduled task, twice a day, that processes one desk's open handoffs (Finance is a good first). Add more only if waiting hurts.
 - Dashboard: one read-only page with live views of today's tasks, handoffs, Watch List items due in 30 days, goals, and one status line per area.
+- Record the desks, the handoffs database and the run times in the root `CLAUDE.md` (section "Desks and handoffs").
 
 ## Work boundary
 
 If the person has an employer drive, ask how much may flow into the personal system. A safe default: work material stays in work tools. Only personal items stored there (their own ID, awards, certificates, travel files) are copied, never moved or deleted. Record the decision with its date in the root `CLAUDE.md`.
+
+If they want work fully separate, offer a Work OS in the employer's tools (`work-os-kit/` for Microsoft 365 Copilot) and a weekly bridge (`templates/work-bridge.md`):
+
+1. Export any work projects, goals and tasks from the notes app to a `Life-OS_Work-Export` sheet for the Work OS to import. Archive them in the notes app, never delete.
+2. Rename the work area and desk to Career. It keeps applications, interviews, certifications, CV and role level facts.
+3. Add a weekly "Work OS bridge sync" scheduled task on the computer that syncs the work drive. It reads only `_System/Bridge` there.
+4. The work calendar can stay visible read-only for load planning.
 
 ## Safety rules (always)
 
